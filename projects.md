@@ -4,11 +4,11 @@ title: Projects
 permalink: /projects/
 ---
 
-Four computational projects, each built to take one specific claim from the
+Five computational projects, each built to take one specific claim from the
 [literature reviews](/publications/) and turn it into something I could measure myself.
 
 None of them is laboratory work and none produced a new scientific finding. The first
-two are simplified, illustrative models; the last two are measurements of a known
+two are simplified, illustrative models; the last three are measurements of a known
 problem, made on other people's data and software. Each has an English write-up and an
 interactive page that runs in the browser with no installation.
 
