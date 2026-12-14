@@ -78,15 +78,20 @@ one whose bound ligand most resembles your compound. The separation there was pe
 I had chosen SIRT2 precisely because its induced fit is extreme, so the rule might only
 describe SIRT2. This is the attempt to break it.
 
-Two things went wrong before any result existed, and both are in the write-up. The protocol
-did not transfer: deleting waters is right on SIRT2 and destroys binding on HSP90, where
-the inhibitor reaches Asp93 through a bridging water. The self-docking control caught that
-at 6.29 Å. Then, after the results were written, I found that my clash count read only
-protein atoms while the docking ran against protein plus the retained waters — which had
-inverted a correlation from +0.80 to −0.08 and produced the study's most striking claim as
-an artefact.
+The attempt succeeded, in the sense that matters: the rule did not survive. What took three
+rounds was finding out why, and each round corrected the one before it.
 
-Corrected: the trend transfers and the steric mechanism with it, but the clean separation
-does not. A structure at Tanimoto 0.359 fails where one at 0.333 succeeds, because on HSP90
-the feature the ligand shapes is an ordered water network, and a whole-molecule fingerprint
-cannot see which part of a molecule rearranges it. The rule is narrower than I wrote it.
+The first result looked like a confirmation — the same correlation, slightly stronger. Then
+I found that my clash count read only protein atoms while the docking ran against protein
+plus the waters I had deliberately kept, which had inverted one correlation from +0.80 to
+−0.08. Then I ran the control the write-up had itself proposed: give all eight structures
+the same water network, and separately remove water altogether. The correlation disappears
+in both arms, and seven of eight structures dock correctly instead of three. On HSP90,
+ligand similarity had been tracking which waters each crystallographer resolved, not the
+shape of the pocket.
+
+The same control re-ran the self-docking check that had set the whole protocol, with five
+seeds instead of one. The first seed reproduces the 6.29 Å that justified keeping waters;
+the other four give 0.92 to 0.95 Å. The decision that shaped the study rested on a single
+unlucky run. Both repositories now say so, and the superseded sections are marked rather
+than deleted.
