@@ -23,8 +23,8 @@ mitochondria work perfectly well?
 Adding one constraint — that enzymes and mitochondria compete for limited room inside
 the cell — is enough. Above a threshold of roughly 16, lactate production appears on
 its own, without any defect. The model also shows why single-target drugs disappoint:
-blocking glutaminase cuts growth only to 89%, because pyruvate carboxylase takes over
-the same job.
+halving glutaminase activity cuts growth only to 89%, because pyruvate carboxylase
+refills the TCA cycle from glucose instead.
 
 ## Tumour cells and T cells competing for food
 
@@ -36,8 +36,8 @@ at 22 escapes. Past that point a feedback loop closes — less glucose, weaker T
 less killing, a bigger tumour.
 
 A drug that blocks glucose uptake reverses this, but only while it stays selective. T
-cells run on the same pathway, so once the side effect on them passes about 70%, the
-treatment fails. The whole result rests on one assumption, which I state plainly in the
+cells run on the same pathway, so once the side effect on them passes roughly 70–80%,
+the tumour is no longer cleared within the simulated time. The whole result rests on one assumption, which I state plainly in the
 write-up: that tumour cells take up glucose more avidly than T cells do.
 
 ## Did the model learn binding, or memorise the benchmark?
@@ -48,7 +48,9 @@ Affinity prediction models report high accuracy. How much of it survives a test 
 that was built honestly? The same random forest, on the same data, drops from r = 0.67
 to 0.54 when only the train/test split changes.
 
-The sharpest result is a model shown **only the protein** and never the drug: it cannot
+The models here are fingerprint baselines, not the deep networks the review discusses, so
+this measures the mechanism rather than their leakage. The sharpest result is a model
+shown **only the protein** and never the drug: it cannot
 represent binding at all, yet under a random split it scores 0.64. The only thing it
 can be doing is recognising the dataset. Leakage does not explain everything, though,
 and I say where it stops explaining things.
@@ -85,8 +87,8 @@ The first result looked like a confirmation — the same correlation, slightly s
 I found that my clash count read only protein atoms while the docking ran against protein
 plus the waters I had deliberately kept, which had inverted one correlation from +0.80 to
 −0.08. Then I ran the control the write-up had itself proposed: give all eight structures
-the same water network, and separately remove water altogether. The correlation disappears
-in both arms, and seven of eight structures dock correctly instead of three. On HSP90,
+the same water network, and separately remove water altogether. The correlation vanishes in the
+transferred-water arm and halves in the waterless one (rho = -0.19 and -0.63), and seven of eight structures dock correctly instead of three. On HSP90,
 ligand similarity had been tracking which waters each crystallographer resolved, not the
 shape of the pocket.
 
