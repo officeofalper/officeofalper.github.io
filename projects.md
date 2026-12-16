@@ -107,7 +107,7 @@ Either the docking program's scoring function is too crude, or the problem is de
 scoring. MM-GBSA — molecular mechanics plus continuum solvation, one rung below the
 expensive free-energy methods — is the cheapest way to tell those apart.
 
-I wrote four predictions down before running anything. Two held.
+I wrote four predictions down before running anything, with a falsification criterion for the main one. Only one came out plainly wrong.
 
 The ranking does flip: the correct structure now leads by 2.66 kcal/mol. But five docked
 poses of the *same* structure, differing from one another by less than half an ångström,
