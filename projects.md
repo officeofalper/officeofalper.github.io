@@ -4,13 +4,13 @@ title: Projects
 permalink: /projects/
 ---
 
-Five computational projects, each built to take one specific claim from the
+Six computational projects, each built to take one specific claim from the
 [literature reviews](/publications/) and turn it into something I could measure myself.
 
 None of them is laboratory work and none produced a new scientific finding. The first
-two are simplified, illustrative models; the last three are measurements of a known
-problem, made on other people's data and software. Each has an English write-up and an
-interactive page that runs in the browser with no installation.
+two are simplified, illustrative models; the last four are measurements of a known
+problem, made on other people's data and software. Each has an English write-up, and all
+but the last have an interactive page that runs in the browser with no installation.
 
 ## Why glucose is burned to lactate
 
@@ -95,3 +95,31 @@ seeds instead of one. The first seed reproduces the 6.29 Å that justified keepi
 the other four give 0.92 to 0.95 Å. The decision that shaped the study rested on a single
 unlucky run. Both repositories now say so, and the superseded sections are marked rather
 than deleted.
+
+## Was the scoring function the weak link?
+
+*MM-GBSA rescoring of the poses above · [repository](https://github.com/officeofalper/mmgbsa-rescoring)*
+
+The SIRT2 study ended on an uncomfortable number: the best score in it belonged to a wrong
+answer. A structure whose pocket had been opened by a different inhibitor scored −12.45
+kcal/mol while placing the ligand 9.67 Å out, ahead of the correct structure at −12.19.
+Either the docking program's scoring function is too crude, or the problem is deeper than
+scoring. MM-GBSA — molecular mechanics plus continuum solvation, one rung below the
+expensive free-energy methods — is the cheapest way to tell those apart.
+
+I wrote four predictions down before running anything. Two held.
+
+The ranking does flip: the correct structure now leads by 2.66 kcal/mol. But five docked
+poses of the *same* structure, differing from one another by less than half an ångström,
+scatter by 3 kcal/mol — wider than the gap they are supposed to resolve. The two
+distributions overlap and a rank test gives p = 0.075. By the criterion I had written down
+in advance, the flip does not count. The method also still ranks a structure that is 3.5 Å
+wrong above one that is correct.
+
+So the answer is *partly, and not usefully*. A more physical energy function does put the
+right structure first, by a margin no one could act on. Getting a decision out of this
+comparison would need the expensive rung, not the middle one — which is worth knowing,
+because MM-GBSA rescoring is routinely used as a cheap filter after docking.
+
+One thing I did not expect: MM-GBSA is about ten times noisier than the docking score it
+was meant to improve on.
