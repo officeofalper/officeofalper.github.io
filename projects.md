@@ -9,8 +9,8 @@ Six computational projects, each built to take one specific claim from the
 
 None of them is laboratory work and none produced a new scientific finding. The first
 two are simplified, illustrative models; the last four are measurements of a known
-problem, made on other people's data and software. Each has an English write-up, and all
-but the last have an interactive page that runs in the browser with no installation.
+problem, made on other people's data and software. Each has an English write-up
+and an interactive page that runs in the browser with no installation.
 
 ## Why glucose is burned to lactate
 
@@ -100,7 +100,7 @@ than deleted.
 
 ## Was the scoring function the weak link?
 
-*MM-GBSA rescoring of the poses above · [repository](https://github.com/officeofalper/mmgbsa-rescoring)*
+*MM-GBSA rescoring of the poses above · [repository](https://github.com/officeofalper/mmgbsa-rescoring) · [interactive page](https://officeofalper.github.io/mmgbsa-rescoring/web/)*
 
 The SIRT2 study ended on an uncomfortable number: the best score in it belonged to a wrong
 answer. A structure whose pocket had been opened by a different inhibitor scored −12.45
