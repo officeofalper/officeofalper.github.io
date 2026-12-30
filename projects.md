@@ -109,19 +109,18 @@ Either the docking program's scoring function is too crude, or the problem is de
 scoring. MM-GBSA — molecular mechanics plus continuum solvation, one rung below the
 expensive free-energy methods — is the cheapest way to tell those apart.
 
-I wrote four predictions down before running anything, with a falsification criterion for the main one. Only one came out plainly wrong.
+**Result withdrawn, 30 December 2026.** The script that chose which pose to rescore kept
+the wrong one: it was meant to keep the docking program's top-ranked pose and kept the
+ninth of nine instead — 10.6 Å from the crystal rather than 0.36 Å. Every energy in that
+study describes a pose it never meant to score. The headline went with it: the five poses
+reported as nearly identical were those ninth-ranked ones, about 7 Å apart, so their
+spread says nothing about the method. The top poses are 0.06–0.13 Å apart, which I only
+established by measuring it directly — and that measurement is what exposed the bug.
 
-The ranking does flip: the correct structure now leads by 2.66 kcal/mol. But five docked
-poses of the *same* structure, differing from one another by less than half an ångström,
-scatter by 3 kcal/mol — wider than the gap they are supposed to resolve. The two
-distributions overlap and a rank test gives p = 0.075. By the criterion I had written down
-in advance, the flip does not count. The method also still ranks a structure that is 3.5 Å
-wrong above one that is correct.
-
-So the answer is *partly, and not usefully*. A more physical energy function does put the
-right structure first, by a margin no one could act on. Getting a decision out of this
-comparison would need the expensive rung, not the middle one — which is worth knowing,
-because MM-GBSA rescoring is routinely used as a cheap filter after docking.
+The question is open again, and the setup still stands: the docking score really did put a
+9.67 Å answer first. The study is being re-run with the correct poses, and will be
+reported as a new run rather than as corrected values, because the environment was
+rebuilt in the meantime and package versions have moved.
 
 One thing I did not expect: MM-GBSA is about ten times noisier than the docking score it
 was meant to improve on.
