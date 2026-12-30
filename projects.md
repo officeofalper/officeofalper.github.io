@@ -109,18 +109,26 @@ Either the docking program's scoring function is too crude, or the problem is de
 scoring. MM-GBSA — molecular mechanics plus continuum solvation, one rung below the
 expensive free-energy methods — is the cheapest way to tell those apart.
 
-**Result withdrawn, 30 December 2026.** The script that chose which pose to rescore kept
-the wrong one: it was meant to keep the docking program's top-ranked pose and kept the
-ninth of nine instead — 10.6 Å from the crystal rather than 0.36 Å. Every energy in that
-study describes a pose it never meant to score. The headline went with it: the five poses
-reported as nearly identical were those ninth-ranked ones, about 7 Å apart, so their
-spread says nothing about the method. The top poses are 0.06–0.13 Å apart, which I only
-established by measuring it directly — and that measurement is what exposed the bug.
+**The answer is yes, and the first version of this study said no.** Rescoring all 35
+poses with molecular mechanics and implicit solvent puts the correct receptor first by
+9.59 kcal/mol against a seed-to-seed spread of 0.85. The two sets of five values do not
+overlap at all, and every one of the five seeds gives the same ordering. The criterion
+for calling the inversion repaired was written down before the run, and it is met with
+room to spare.
 
-The question is open again, and the setup still stands: the docking score really did put a
-9.67 Å answer first. The study is being re-run with the correct poses, and will be
-reported as a new run rather than as corrected values, because the environment was
-rebuilt in the meantime and package versions have moved.
+The reason this needs saying twice is that the first version was wrong. The script
+selecting poses for rescoring kept the ninth of nine instead of the top one — 10.6 Å from
+the crystal rather than 0.36 Å — so every energy in it described a pose the study never
+meant to score, and it concluded that the repair was lost in noise. It was not. The error
+surfaced when a reader asked whether the scatter came from the minimisation or from the
+solvent model; checking meant measuring how far apart those poses actually were, and that
+measurement exposed the bug. The withdrawn numbers are kept in the repository rather than
+deleted, and the whole account is in the README.
+
+What the corrected run does **not** establish is the general claim. Across seven
+structures the correlation between energy and pose accuracy is +0.61 and not significant;
+what the energy tracks is how well the pocket holds the ligand, not how close the pose is
+to the crystal.
 
 One thing I did not expect: MM-GBSA is about ten times noisier than the docking score it
 was meant to improve on.
